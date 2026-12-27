@@ -31,6 +31,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - **Public rich-text code blocks**: Added engine baseline styles and documented host-app CSS that contain long preformatted lines with internal horizontal scrolling across mobile and desktop layouts, with wrapping restored for print.
+- **Admin JavaScript on host pages**: The engine importmap pins Lexxy, the `railspress` entry point, and the RailsPress Stimulus controllers with `preload: false`, so host pages no longer receive `modulepreload` links for them. The admin layout and host pages that import `railspress` still load them.
 
 ### Upgrade Notes (target: Unreleased)
 

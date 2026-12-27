@@ -138,7 +138,7 @@ import "railspress"
 3. If you override RailsPress admin layout, add this line in that layout:
 
 ```erb
-<script type="module">import "railspress"</script>
+<%= javascript_import_module_tag "railspress" %>
 ```
 
 ### CSS Not Loading

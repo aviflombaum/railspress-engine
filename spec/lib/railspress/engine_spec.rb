@@ -66,6 +66,12 @@ RSpec.describe Railspress::Engine do
       expect(importmap).to include('pin "@hotwired/stimulus", to: "stimulus.min.js"')
       expect(importmap).not_to include("ga.jspm.io")
     end
+
+    it "does not preload the admin JavaScript on host pages" do
+      preloaded = Rails.application.importmap.preloaded_module_paths(resolver: ActionController::Base.helpers)
+
+      expect(preloaded.grep(%r{/assets/(lexxy|railspress/)})).to be_empty
+    end
   end
 
   describe "admin assets" do

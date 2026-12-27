@@ -31,6 +31,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - **Public rich-text code blocks**: Added engine baseline styles and documented host-app CSS that contain long preformatted lines with internal horizontal scrolling across mobile and desktop layouts, with wrapping restored for print.
+- **Admin JavaScript under a nonce-based CSP**: The admin layout renders `import "railspress"` with `javascript_import_module_tag`, so the script carries the request's Content Security Policy nonce. Hosts whose `script-src` uses nonces without `'unsafe-inline'` no longer block the script that loads Lexxy and the RailsPress Stimulus controllers in the admin. Without a nonce, the rendered tag is unchanged.
 
 ### Upgrade Notes (target: Unreleased)
 
